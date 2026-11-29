@@ -7,13 +7,15 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- 去掉可选链，降低浏览器版本适配要求，支持到`async/await`级别
+
 ## 目录
 
-* 0.0.1
+- 0.0.1
 
 ## [0.0.1] - 2026-09-17
 
 ### 新增
 
-* 不同工程可直接引用，展示页眉组件
-* 支持用户信息，登出功能
+- 不同工程可直接引用，展示页眉组件
+- 支持用户信息，登出功能

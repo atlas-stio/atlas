@@ -38,7 +38,7 @@
         if (info) {
             setUserName(info);
         } else {
-            const auth = window.Atlas?.auth;
+            const auth = window.Atlas && window.Atlas.auth;
             if (auth) {
                 const user = auth.getUser();
                 if (user) {
@@ -77,12 +77,12 @@
 
                 // Wait for auth module
                 let retryCount = 0;
-                while (!window.Atlas?.auth && retryCount < 20) {
+                while (!(window.Atlas && window.Atlas.auth) && retryCount < 20) {
                     await new Promise((resolve) => setTimeout(resolve, 50));
                     retryCount++;
                 }
 
-                if (!window.Atlas?.auth) {
+                if (!(window.Atlas && window.Atlas.auth)) {
                     console.error("[Header] Auth module initialization timeout");
                     binded = false;
                     return;

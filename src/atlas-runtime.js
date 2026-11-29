@@ -95,7 +95,7 @@
         mountNode.id = `atlas-mount-${compName}`;
         mountNode.innerHTML = htmlText;
         mountNode.style.visibility = "hidden";
-        document.body.prepend(mountNode);
+        document.body.insertBefore(mountNode, document.body.firstChild);
 
         await cssPromise;
         mountNode.style.visibility = "visible";
@@ -118,12 +118,12 @@
 
             // Wait for auth module initialization
             let retryCount = 0;
-            while (!window.Atlas?.auth && retryCount < 30) {
+            while (!(window.Atlas && window.Atlas.auth) && retryCount < 30) {
                 await new Promise((resolve) => setTimeout(resolve, 50));
                 retryCount++;
             }
 
-            if (!window.Atlas?.auth) {
+            if (!(window.Atlas && window.Atlas.auth)) {
                 console.error("[Atlas] auth module initialization timeout");
             }
 

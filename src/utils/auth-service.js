@@ -52,7 +52,7 @@
                     }
 
                     const json = await res.json();
-                    cacheUserInfo = json.payload?.userinfo || {};
+                    cacheUserInfo = (json.payload && json.payload.userinfo) || {};
 
                     if (bus && typeof bus.emit === "function") {
                         bus.emit("atlas:user-ready", cacheUserInfo);
